@@ -1,0 +1,120 @@
+:root {
+  --bg: #f4f9ff;
+  --sidebar: #dcecfb;
+  --sky: #38a9e8;
+  --sky-dark: #1f86c4;
+  --navy: #17325c;
+  --head: #d6eafa;
+  --route: #e1f1fc;
+  --date: #def6ea;
+  --passenger: #ebe6fa;
+  --line: #d3e3f3;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--navy); font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar { width: 230px; background: var(--sidebar); padding: 24px 14px; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; flex-shrink: 0; }
+.sidebar .nav { flex: 1; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 700; color: var(--navy); padding: 0 12px 24px; }
+.brand i { color: var(--sky-dark); }
+.sidebar .nav-link { color: var(--navy); border-radius: 10px; padding: 11px 14px; margin-bottom: 6px; display: flex; gap: 12px; align-items: center; font-weight: 500; }
+.sidebar .nav-link:hover { background: rgba(255,255,255,.6); }
+.sidebar .nav-link.active { background: #fff; color: var(--sky-dark); box-shadow: 0 2px 8px rgba(23,50,92,.08); }
+.sidebar .nav-link:focus-visible, .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+.content { flex: 1; padding: 28px; min-width: 0; }
+
+.banner { background: linear-gradient(100deg, #cfe8fb 0%, #eaf5ff 60%, #fff 100%); border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 32px; margin-bottom: 20px; overflow: hidden; border: 1px solid var(--line); }
+.banner h1 { font-size: clamp(1.4rem, 2.6vw, 2.2rem); font-weight: 700; margin: 0 0 6px; }
+.banner p { margin: 0; font-size: 1.15rem; color: var(--sky-dark); font-style: italic; }
+.banner-art { width: 340px; max-width: 42%; height: auto; border-radius: 12px; flex-shrink: 0; }
+
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 4px 14px rgba(23,50,92,.05); }
+.panel-title { font-weight: 700; margin-bottom: 18px; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.form-control, .form-select { border-color: #bcd6ee; color: var(--navy); }
+.form-control:focus, .form-select:focus { border-color: var(--sky); box-shadow: 0 0 0 .2rem rgba(56,169,232,.2); }
+
+.btn-sky { background: var(--sky); border-color: var(--sky); color: #fff; font-weight: 600; }
+.btn-sky:hover { background: var(--sky-dark); border-color: var(--sky-dark); color: #fff; }
+
+.table { color: var(--navy); }
+.table thead th { background: var(--head); color: var(--navy); border-bottom: 0; white-space: nowrap; font-weight: 600; }
+.table tbody tr:hover { --bs-table-hover-bg: #f1f8ff; }
+.search-box { max-width: 320px; }
+
+.stat-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 16px; }
+.stat-card i { font-size: 1.8rem; color: var(--sky-dark); background: var(--head); width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; }
+.stat-card h3 { margin: 0; font-weight: 700; }
+.stat-card small { color: #5a6f8f; }
+
+.report-card { border-radius: 16px; padding: 22px; height: 100%; border: 1px solid rgba(23,50,92,.08); }
+.report-card h5 { font-weight: 700; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+.report-card.route { background: var(--route); }
+.report-card.date { background: var(--date); }
+.report-card.passenger { background: var(--passenger); }
+.report-result { margin-top: 16px; }
+.report-result table { background: #fff; font-size: .85rem; margin: 0; }
+.report-result .table-responsive { border-radius: 10px; }
+.report-summary { font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.empty-note { background: rgba(255,255,255,.7); border-radius: 10px; padding: 12px; text-align: center; font-size: .9rem; }
+
+.alert-box { position: fixed; top: 16px; right: 16px; z-index: 2000; width: min(380px, calc(100vw - 32px)); }
+.pagination .page-link { color: var(--sky-dark); }
+.pagination .active .page-link { background: var(--sky); border-color: var(--sky); color: #fff; }
+
+@media (max-width: 991.98px) {
+  .sidebar { position: fixed; left: -240px; z-index: 1500; transition: left .2s; box-shadow: 4px 0 16px rgba(0,0,0,.15); }
+  .sidebar.open { left: 0; }
+  .content { padding: 16px; }
+  .banner { padding: 18px; }
+  .banner-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+
+/* ===================== MiniProject additions ===================== */
+.auto-field { background: #f1f8ff; font-weight: 600; color: var(--navy); }
+.seat-input { cursor: pointer; background: #fff; }
+.route-note { font-size: .9rem; border-radius: 8px; }
+.route-note.ok { color: #146c43; background: #def6ea; padding: 8px 12px; }
+.route-note.bad { color: #842029; background: #f8d7da; padding: 8px 12px; }
+
+.seat-link { display: inline-block; min-width: 34px; text-align: center; font-weight: 700; color: var(--sky-dark); background: var(--head); border-radius: 8px; padding: 2px 8px; text-decoration: none; }
+.seat-link:hover { background: var(--sky); color: #fff; }
+
+/* ---- bus seat layout ---- */
+.bus-wrapper { background: #f8fbff; border: 3px solid #9db8d3; border-radius: 40px 40px 14px 14px; padding: 14px 18px 18px; max-width: 340px; margin: 0 auto; }
+.bus-front { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed #b6cde6; padding: 0 6px 8px; margin-bottom: 10px; color: #5a6f8f; font-size: .85rem; }
+.steering { font-size: 1.4rem; }
+.seat-row { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 6px; }
+.seat-group { display: flex; gap: 6px; }
+.seat-group.left { width: 92px; justify-content: flex-start; }
+.seat-group.right { width: 138px; justify-content: flex-end; }
+.aisle { width: 24px; height: 40px; border-left: 2px dotted #cfdcea; margin-left: 10px; }
+.seat { width: 40px; height: 40px; border-radius: 8px 8px 4px 4px; font-weight: 600; font-size: .85rem; border: 2px solid transparent; padding: 0; transition: transform .1s; }
+.seat.available { background: #e8f5e9; border-color: #43a047; color: #1b5e20; cursor: pointer; }
+.seat.available:not(:disabled):hover { transform: scale(1.1); background: #c8e6c9; }
+.seat.selected { background: var(--sky-dark); border-color: #0d4f80; color: #fff; box-shadow: 0 0 6px rgba(31,134,196,.7); }
+.seat.booked { background: #ef9a9a; border-color: #e53935; color: #7f0000; cursor: not-allowed; }
+.seat:disabled.available { opacity: 1; cursor: default; }
+.seat-legend { display: flex; justify-content: center; gap: 18px; font-size: .85rem; }
+.legend-box { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 2px solid; vertical-align: -3px; margin-right: 4px; }
+.legend-box.available { background: #e8f5e9; border-color: #43a047; }
+.legend-box.selected { background: var(--sky-dark); border-color: #0d4f80; }
+.legend-box.booked { background: #ef9a9a; border-color: #e53935; }
+
+/* ---- ticket ---- */
+.ticket { border: 3px solid var(--sky); border-radius: 16px; overflow: hidden; background: #fff; color: var(--navy); font-family: "Segoe UI", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ticket-head { background: var(--sky); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; font-weight: 700; font-size: 1.1rem; }
+.ticket-brand { font-size: 1.4rem; }
+.ticket-route { display: flex; align-items: center; gap: 24px; padding: 20px 22px 6px; }
+.ticket-route small, .ticket-grid small { display: block; color: #5a6f8f; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; }
+.ticket-route strong { font-size: 1.7rem; }
+.ticket-arrow { font-size: 2rem; color: var(--sky-dark); }
+.ticket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 16px 22px 20px; }
+.ticket-grid strong { font-size: 1.15rem; }
+.ticket-ok { color: #198754; }
+.ticket-foot { border-top: 2px dashed #b6cde6; margin: 0 22px; padding: 12px 0 16px; font-size: .85rem; color: #5a6f8f; }
+@media (max-width: 575.98px) { .ticket-grid { grid-template-columns: repeat(2, 1fr); } .ticket-route strong { font-size: 1.2rem; } }
