@@ -113,7 +113,7 @@ curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 
 
 ## OUTPUT LINK : 
-miniprojectbusticketbooking-production.up.railway.app
+https://miniprojectbusticketbooking-production.up.railway.app/
 
 # Screenshots
 
