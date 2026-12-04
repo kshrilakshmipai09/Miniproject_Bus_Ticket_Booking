@@ -110,3 +110,17 @@ curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 - **View Bookings**: search by passenger name, 5 rows per page, Edit, Cancel with confirmation dialog.
 - **Reports**: Route (light blue), Date (mint), Passenger (lavender); each shows the rows returned by the backend.
 - **Logout**: the project has no authentication, so this returns to the Dashboard with a message.
+
+<img width="1916" height="907" alt="output1" src="https://github.com/user-attachments/assets/38f78064-ba36-4fec-a2a4-68ffa0cb113a" />
+
+
+<img width="1917" height="907" alt="output2" src="https://github.com/user-attachments/assets/cc1a424f-2dbd-41ea-af2c-cc09513ad8c9" />
+
+
+<img width="1917" height="910" alt="output3" src="https://github.com/user-attachments/assets/0668526a-4e34-47fe-afdd-650ce03dd793" />
+
+
+<img width="1001" height="637" alt="output4" src="https://github.com/user-attachments/assets/89024460-3c0d-46b6-a2e1-9edbb82637d6" />
+
+
+<img width="1917" height="912" alt="output5" src="https://github.com/user-attachments/assets/5dd59a08-7b35-4347-a458-9264667fbb96" />
