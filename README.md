@@ -111,9 +111,14 @@ curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 - **Reports**: Route (light blue), Date (mint), Passenger (lavender); each shows the rows returned by the backend.
 - **Logout**: the project has no authentication, so this returns to the Dashboard with a message.
 
+
+#Screenshots
+
+
+#Home Page
 <img width="1916" height="907" alt="output1" src="https://github.com/user-attachments/assets/38f78064-ba36-4fec-a2a4-68ffa0cb113a" />
 
-
+#Booking Page
 <img width="1917" height="907" alt="output2" src="https://github.com/user-attachments/assets/cc1a424f-2dbd-41ea-af2c-cc09513ad8c9" />
 
 
