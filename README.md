@@ -112,6 +112,8 @@ curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 - **Logout**: the project has no authentication, so this returns to the Dashboard with a message.
 
 
+OUTPUT LINK : miniprojectbusticketbooking-production.up.railway.app
+
 #Screenshots
 
 
