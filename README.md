@@ -1,4 +1,4 @@
-# MiniProject Bus Booking (updated version)
+#  Bus Ticket Booking Management System
 
 This is a copy of `bus-travel-booking` with these frontend updates. The Java backend, database and APIs are unchanged.
 
