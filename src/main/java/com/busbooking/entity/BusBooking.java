@@ -3,6 +3,7 @@ package com.busbooking.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "BusBookings",
@@ -36,6 +37,9 @@ public class BusBooking {
     @Column(name = "TicketFare", nullable = false, precision = 10, scale = 2)
     private BigDecimal ticketFare;
 
+    @Column(name = "BookingDateTime")
+    private LocalDateTime bookingDateTime;
+
     public BusBooking() {
     }
 
@@ -67,4 +71,6 @@ public class BusBooking {
     public void setSeatNumber(Integer seatNumber) { this.seatNumber = seatNumber; }
     public BigDecimal getTicketFare() { return ticketFare; }
     public void setTicketFare(BigDecimal ticketFare) { this.ticketFare = ticketFare; }
+    public LocalDateTime getBookingDateTime() { return bookingDateTime; }
+    public void setBookingDateTime(LocalDateTime bookingDateTime) { this.bookingDateTime = bookingDateTime; }
 }

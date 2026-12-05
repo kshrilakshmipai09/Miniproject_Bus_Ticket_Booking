@@ -2,6 +2,7 @@ package com.busbooking.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class BusBookingDTO {
 
@@ -13,7 +14,8 @@ public class BusBookingDTO {
     private LocalDate travelDate;
     private Integer seatNumber;
     private BigDecimal ticketFare;
-
+    private LocalDateTime bookingDateTime;
+    
     public BusBookingDTO() {
     }
 
@@ -45,4 +47,6 @@ public class BusBookingDTO {
     public void setSeatNumber(Integer seatNumber) { this.seatNumber = seatNumber; }
     public BigDecimal getTicketFare() { return ticketFare; }
     public void setTicketFare(BigDecimal ticketFare) { this.ticketFare = ticketFare; }
+    public LocalDateTime getBookingDateTime() { return bookingDateTime; }
+    public void setBookingDateTime(LocalDateTime bookingDateTime) { this.bookingDateTime = bookingDateTime; }
 }

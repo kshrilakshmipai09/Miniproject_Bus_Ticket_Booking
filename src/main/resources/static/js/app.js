@@ -496,18 +496,76 @@ async function viewSeats(id) {
 
 /* ---------- 4. Ticket: show, print, download ---------- */
 let ticketBooking = null;
+/* ---------- Trip details: stops, departure/arrival time, booking day ---------- */
+const pad = (n) => String(n).padStart(2, '0');
 
+/* AM/PM: converts "14:10" to "02:10 PM" */
+const to12h = (hhmm) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return `${pad(h % 12 === 0 ? 12 : h % 12)}:${pad(m)} ${h < 12 ? 'AM' : 'PM'}`;
+};
+
+const SLOTS = ['06:00', '09:00', '12:00', '15:00', '18:00', '21:00'];
+const COORD = {
+  Bengaluru: [12.97, 77.59], Chennai: [13.08, 80.27], Coimbatore: [11.02, 76.96], Goa: [15.50, 73.83],
+  Hubballi: [15.36, 75.12], Hyderabad: [17.38, 78.48], Kochi: [9.93, 76.27], Mangaluru: [12.91, 74.86],
+  Mumbai: [19.08, 72.88], Mysuru: [12.30, 76.64], Pune: [18.52, 73.86], Shivamogga: [13.93, 75.57],
+  Udupi: [13.34, 74.74]
+};
+const stopName = (city) => `${city} Central Bus Stand`;
+
+function roadKm(s, d) {
+  const a = COORD[s], b = COORD[d];
+  if (!a || !b) return 300;
+  const r = (x) => (x * Math.PI) / 180;
+  const h = Math.sin(r(b[0] - a[0]) / 2) ** 2 +
+            Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(r(b[1] - a[1]) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h)) * 1.3;
+}
+
+function tripDetails(b) {
+  let h = 0;
+  for (const ch of b.busNumber.toUpperCase()) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const dep = SLOTS[Math.abs(h) % SLOTS.length];
+  const [dh, dm] = dep.split(':').map(Number);
+  const mins = Math.round(roadKm(b.source, b.destination) / 50 * 12) * 5;
+  const t = (dh * 60 + dm + mins) % 1440;
+  const arr = `${pad(Math.floor(t / 60))}:${pad(t % 60)}`;
+  const depT = b.departureTime ? b.departureTime.slice(0, 5) : dep;
+  const arrT = b.arrivalTime ? b.arrivalTime.slice(0, 5) : arr;
+  return {
+    boarding: b.boardingPoint || stopName(b.source),
+    dropping: b.droppingPoint || stopName(b.destination),
+    dep: to12h(depT),
+    arr: to12h(arrT) + (arrT < depT ? ' (next day)' : '')
+  };
+}
+
+const dayName = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long' });
+const fmtDate = (d) => d.split('-').reverse().join('-');
+const travelOn = (b) => `${dayName(b.travelDate)}, ${fmtDate(b.travelDate)}`;
+const bookedOn = (b) => {
+  if (!b.bookingDateTime) return '-';
+  const [d, t] = b.bookingDateTime.split('T');
+  return `${dayName(d)}, ${fmtDate(d)} ${to12h(t.slice(0, 5))}`;
+};
 function ticketHtml(b) {
+  const t = tripDetails(b);
   return `<div class="ticket">
     <div class="ticket-head"><span class="ticket-brand">🚌 BusGo</span><span>Bus Ticket</span><span class="ticket-id">Booking ID #${b.bookingId}</span></div>
     <div class="ticket-route"><div><small>FROM</small><strong>${esc(b.source)}</strong></div><div class="ticket-arrow">→</div><div><small>TO</small><strong>${esc(b.destination)}</strong></div></div>
     <div class="ticket-grid">
       <div><small>Passenger</small><strong>${esc(b.passengerName)}</strong></div>
-      <div><small>Travel Date</small><strong>${esc(b.travelDate)}</strong></div>
       <div><small>Bus Number</small><strong>${esc(b.busNumber)}</strong></div>
       <div><small>Seat Number</small><strong>${b.seatNumber}</strong></div>
+      <div><small>Boarding Point</small><strong>${esc(t.boarding)}</strong></div>
+      <div><small>Departure Time</small><strong>${esc(t.dep)}</strong></div>
       <div><small>Ticket Fare</small><strong>₹${money(b.ticketFare)}</strong></div>
+      <div><small>Dropping Point</small><strong>${esc(t.dropping)}</strong></div>
+      <div><small>Arrival Time</small><strong>${esc(t.arr)}</strong></div>
       <div><small>Status</small><strong class="ticket-ok">CONFIRMED</strong></div>
+      <div><small>Travel Day and Date</small><strong>${esc(travelOn(b))}</strong></div>
+      <div><small>Booked On</small><strong>${esc(bookedOn(b))}</strong></div>
     </div>
     <div class="ticket-foot">Please carry a valid ID proof and reach the boarding point 15 minutes early. Happy journey!</div>
   </div>`;
@@ -539,28 +597,31 @@ function printTicket() {
 function downloadTicket() {
   const b = ticketBooking;
   if (!b) return;
+  const t = tripDetails(b);
   const c = document.createElement('canvas');
-  c.width = 900; c.height = 440;
+  c.width = 900; c.height = 620;
   const x = c.getContext('2d');
   const font = (size, bold) => `${bold ? 'bold ' : ''}${size}px "Segoe UI", Arial, sans-serif`;
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 900, 440);
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, 900, 620);
   x.fillStyle = '#38a9e8'; x.fillRect(0, 0, 900, 80);
   x.fillStyle = '#ffffff'; x.font = font(30, true); x.fillText('BusGo  -  Bus Ticket', 30, 51);
   x.font = font(22, true); x.textAlign = 'right'; x.fillText('Booking ID #' + b.bookingId, 870, 51); x.textAlign = 'left';
   x.fillStyle = '#17325c'; x.font = font(36, true); x.fillText(`${b.source}  →  ${b.destination}`, 30, 145);
   const fields = [
-    ['Passenger', b.passengerName], ['Travel Date', b.travelDate], ['Bus Number', b.busNumber],
-    ['Seat Number', String(b.seatNumber)], ['Ticket Fare', '₹' + money(b.ticketFare)], ['Status', 'CONFIRMED']
+    ['Passenger', b.passengerName], ['Bus Number', b.busNumber], ['Seat Number', String(b.seatNumber)],
+    ['Boarding Point', t.boarding], ['Departure Time', t.dep], ['Ticket Fare', '₹' + money(b.ticketFare)],
+    ['Dropping Point', t.dropping], ['Arrival Time', t.arr], ['Status', 'CONFIRMED'],
+    ['Travel Day and Date', travelOn(b)], ['Booked On', bookedOn(b)]
   ];
   fields.forEach(([label, value], i) => {
-    const px = 30 + (i % 3) * 290, py = 205 + Math.floor(i / 3) * 100;
+    const px = 30 + (i % 3) * 290, py = 205 + Math.floor(i / 3) * 90;
     x.fillStyle = '#5a6f8f'; x.font = font(16, false); x.fillText(label, px, py);
-    x.fillStyle = label === 'Status' ? '#198754' : '#17325c'; x.font = font(26, true); x.fillText(value, px, py + 36, 270);
+    x.fillStyle = label === 'Status' ? '#198754' : '#17325c'; x.font = font(22, true); x.fillText(value, px, py + 34, 270);
   });
-  x.strokeStyle = '#b6cde6'; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(30, 390); x.lineTo(870, 390); x.stroke(); x.setLineDash([]);
+  x.strokeStyle = '#b6cde6'; x.setLineDash([8, 6]); x.beginPath(); x.moveTo(30, 560); x.lineTo(870, 560); x.stroke(); x.setLineDash([]);
   x.fillStyle = '#5a6f8f'; x.font = font(15, false);
-  x.fillText('Please carry a valid ID proof and reach the boarding point 15 minutes early. Happy journey!', 30, 418);
-  x.strokeStyle = '#38a9e8'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, 897, 437);
+  x.fillText('Please carry a valid ID proof and reach the boarding point 15 minutes early. Happy journey!', 30, 588);
+  x.strokeStyle = '#38a9e8'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, 897, 617);
   c.toBlob((blob) => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

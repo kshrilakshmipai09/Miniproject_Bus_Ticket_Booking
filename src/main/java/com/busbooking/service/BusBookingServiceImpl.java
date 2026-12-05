@@ -37,6 +37,7 @@ public class BusBookingServiceImpl implements BusBookingService {
         }
         BusBooking entity = toEntity(dto);
         entity.setBookingId(null);
+        entity.setBookingDateTime(java.time.LocalDateTime.now());
         return toDTO(repository.save(entity));
     }
 
@@ -65,6 +66,7 @@ public class BusBookingServiceImpl implements BusBookingService {
         }
         BusBooking updated = toEntity(dto);
         updated.setBookingId(existing.getBookingId());
+        updated.setBookingDateTime(existing.getBookingDateTime());
         return toDTO(repository.save(updated));
     }
 
@@ -189,10 +191,13 @@ public class BusBookingServiceImpl implements BusBookingService {
                 d.getTravelDate(),
                 d.getSeatNumber(),
                 d.getTicketFare().setScale(2, RoundingMode.HALF_UP));
+  
     }
 
     private BusBookingDTO toDTO(BusBooking e) {
-        return new BusBookingDTO(e.getBookingId(), e.getPassengerName(), e.getBusNumber(), e.getSource(),
-                e.getDestination(), e.getTravelDate(), e.getSeatNumber(), e.getTicketFare());
+        BusBookingDTO d = new BusBookingDTO(e.getBookingId(), e.getPassengerName(), e.getBusNumber(),
+                e.getSource(), e.getDestination(), e.getTravelDate(), e.getSeatNumber(), e.getTicketFare());
+        d.setBookingDateTime(e.getBookingDateTime());
+        return d;
     }
 }
