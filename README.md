@@ -46,16 +46,9 @@ bus-travel-booking/
 2. Either run `database/schema.sql` in MySQL Workbench, or do nothing: the app creates the database `bus_travel_db` and table `BusBookings` automatically.
 3. Open `src/main/resources/application.properties` and set `spring.datasource.username` and `spring.datasource.password` for your MySQL.
 
-## 2. Run in Eclipse / Spring Tools
-1. Install JDK 17+ and Eclipse (or Spring Tools 4).
-2. Unzip the project. **File > Import > Maven > Existing Maven Projects**, select the `bus-travel-booking` folder, Finish. Wait for Maven to download dependencies (internet needed).
-3. Right-click the project > **Maven > Update Project** (Force Update).
-4. Right-click `BusTravelBookingApplication.java` > **Run As > Java Application** (or Spring Boot App).
-5. Open http://localhost:8080 in your browser (internet is needed for the Bootstrap CDN).
 
-Command line alternative: `mvn spring-boot:run`
 
-## 3. API documentation (base URL `/api/v1/bus-bookings`)
+## 2. API documentation (base URL `/api/v1/bus-bookings`)
 | Operation | Method | Endpoint | Success |
 |---|---|---|---|
 | Add ticket | POST | `/api/v1/bus-bookings` | 201 |
@@ -74,7 +67,7 @@ Request body (POST / PUT):
 ```
 Errors return `{"timestamp","status","error","message"}` with HTTP 400 (validation, duplicate seat, bad input) or 404.
 
-## 4. Business rules (enforced in the service layer)
+## 3. Business rules (enforced in the service layer)
 1. Source and destination must differ (case-insensitive).
 2. Seat number 1 to 50.
 3. Travel date today or later.
@@ -83,7 +76,7 @@ Errors return `{"timestamp","status","error","message"}` with HTTP 400 (validati
 6. On update, a booking may keep its own seat; only other bookings conflict.
 7. Messages describe every failed rule.
 
-## 5. Testing (curl; replace dates with future dates)
+## 4. Testing (curl; replace dates with future dates)
 ```
 # Create (201)
 curl -i -X POST localhost:8080/api/v1/bus-bookings -H "Content-Type: application/json" -d '{"passengerName":"Ravi Kumar","busNumber":"KA-14-5521","source":"Shivamogga","destination":"Bengaluru","travelDate":"2026-12-15","seatNumber":12,"ticketFare":450}'
@@ -104,18 +97,18 @@ curl "localhost:8080/api/v1/bus-bookings/reports/passenger?passengerName=ravi%20
 curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 ```
 
-## 6. UI walkthrough
-- **Dashboard**: banner ("Your Journey, Our Priority"), totals, latest bookings.
+## 5. UI walkthrough
+- **Dashboard**: banner (""), totals, latest bookings.
 - **Book Ticket**: form with Book Ticket / Reset. Edit in the table loads the booking into this form (button becomes Update Ticket).
 - **View Bookings**: search by passenger name, 5 rows per page, Edit, Cancel with confirmation dialog.
 - **Reports**: Route (light blue), Date (mint), Passenger (lavender); each shows the rows returned by the backend.
 - **Logout**: the project has no authentication, so this returns to the Dashboard with a message.
 
 
-## OUTPUT LINK : 
+## 6.OUTPUT LINK : 
 https://miniprojectbusticketbooking-production.up.railway.app/
 
-# Screenshots
+# 7.Screenshots
 
 
 # Home Page
