@@ -111,17 +111,17 @@ https://miniprojectbusticketbooking-production.up.railway.app/
 # 7.Screenshots
 
 
-# Home Page
+# Dashboard
 <img width="1916" height="907" alt="output1" src="https://github.com/user-attachments/assets/38f78064-ba36-4fec-a2a4-68ffa0cb113a" />
 
 # Booking Page
 <img width="1917" height="907" alt="output2" src="https://github.com/user-attachments/assets/cc1a424f-2dbd-41ea-af2c-cc09513ad8c9" />
 
-
+# All Bookings
 <img width="1917" height="910" alt="output3" src="https://github.com/user-attachments/assets/0668526a-4e34-47fe-afdd-650ce03dd793" />
 
+# Ticket Download
+<img width="1001" height="867" alt="Screenshot 2026-12-06 000556" src="https://github.com/user-attachments/assets/51e83515-6796-4d41-b7de-e529aa0832c3" />
 
-<img width="1001" height="637" alt="output4" src="https://github.com/user-attachments/assets/89024460-3c0d-46b6-a2e1-9edbb82637d6" />
-
-
+# Reports
 <img width="1917" height="912" alt="output5" src="https://github.com/user-attachments/assets/5dd59a08-7b35-4347-a458-9264667fbb96" />
