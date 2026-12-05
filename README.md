@@ -98,7 +98,7 @@ curl -i -X DELETE localhost:8080/api/v1/bus-bookings/1
 ```
 
 ## 5. UI walkthrough
-- **Dashboard**: banner (""), totals, latest bookings.
+- **Dashboard**: banner ("Your Travel Companion"), totals, latest bookings.
 - **Book Ticket**: form with Book Ticket / Reset. Edit in the table loads the booking into this form (button becomes Update Ticket).
 - **View Bookings**: search by passenger name, 5 rows per page, Edit, Cancel with confirmation dialog.
 - **Reports**: Route (light blue), Date (mint), Passenger (lavender); each shows the rows returned by the backend.
